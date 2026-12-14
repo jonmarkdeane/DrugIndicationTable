@@ -285,7 +285,7 @@ const patientStories = [
 
 function CloseIcon() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-8 w-8">
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[50px] w-[50px]">
       <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" strokeWidth="2" />
       <path d="m8.5 8.5 7 7m0-7-7 7" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
     </svg>
