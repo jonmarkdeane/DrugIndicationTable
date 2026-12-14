@@ -271,7 +271,7 @@ export default function App() {
                 role="img"
                 aria-label="Livkey"
                 viewBox="975 326 553 174"
-                className="w-[90%]"
+                className="w-[72%] mix-blend-multiply"
               >
                 <image href={originalArtwork} width="2502.84" height="1407.85" />
               </svg>
