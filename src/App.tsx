@@ -12,6 +12,17 @@ import patient07 from "./assets/patients/07.jpg";
 import patient08 from "./assets/patients/08.jpg";
 import patient09 from "./assets/patients/09.jpg";
 import patient10 from "./assets/patients/10.jpg";
+import patient11 from "./assets/patients/11.jpg";
+import patient12 from "./assets/patients/12.jpg";
+import patient13 from "./assets/patients/13.jpg";
+import patient14 from "./assets/patients/14.jpg";
+import patient15 from "./assets/patients/15.jpg";
+import patient16 from "./assets/patients/16.jpg";
+import patient17 from "./assets/patients/17.jpg";
+import patient18 from "./assets/patients/18.jpg";
+import patient19 from "./assets/patients/19.jpg";
+import patient20 from "./assets/patients/20.jpg";
+import patient21 from "./assets/patients/21.jpg";
 
 type Indication = {
   id: number;
@@ -282,6 +293,72 @@ const patientStories = [
     story:
       "After starting Livkey, my follow-up scans showed that the cancer was responding. Over time, I regained enough strength to take on more at home and return to the photography projects I had paused. I still planned quieter days after an infusion, but treatment gave me back choices about how to spend my time. That sense of possibility became an important part of moving forward.",
   },
+  {
+    name: "Benjamin",
+    image: patient11,
+    story:
+      "Livkey became an option after my cancer progressed on earlier treatment. At the next scan review, my oncologist showed me that the largest tumor had become smaller. As swallowing became easier, I started enjoying meals with friends again. That practical improvement mattered as much to me as the scan, because it brought comfort and connection back into my days.",
+  },
+  {
+    name: "Nora",
+    image: patient12,
+    story:
+      "I began Livkey at a time when pain and uncertainty were shaping every week. My first scans showed stable disease, and later imaging showed a response. With fewer symptoms interrupting my routine, I returned to volunteering at the library. Having somewhere familiar to go helped me feel like a person with plans again, not only a patient waiting for results.",
+  },
+  {
+    name: "Samuel",
+    image: patient13,
+    story:
+      "Before Livkey, I had stepped away from work because fatigue and discomfort made full days difficult. As treatment began to control the cancer, my energy improved little by little. I returned on a reduced schedule and eventually started traveling to see clients again. The progress was gradual, but each regained part of my routine felt like an important milestone.",
+  },
+  {
+    name: "Grace",
+    image: patient14,
+    story:
+      "My care team suggested Livkey after testing provided more information about my tumor. Several months later, my scans showed that the cancer had responded. I was able to spend less time resting and more time with my grandchildren. I still listened carefully to my body, but treatment gave me the energy to take part in family life instead of watching from the sidelines.",
+  },
+  {
+    name: "Mateo",
+    image: patient15,
+    story:
+      "When I started Livkey, I hoped treatment could slow the cancer enough for me to stay active. Follow-up scans showed a partial response, and the pressure and discomfort I had been feeling eased. I returned to weekend cycling on shorter routes. Being outdoors with my friends again helped me recognize how much of my everyday life I was beginning to reclaim.",
+  },
+  {
+    name: "Lena",
+    image: patient16,
+    story:
+      "Livkey helped stabilize my cancer after a difficult period of changing treatments. As the months passed without new growth on my scans, I felt able to make plans further ahead. I signed up for a ceramics class and booked a family holiday. Stability did not make every worry disappear, but it gave me time and confidence to invest in things I loved.",
+  },
+  {
+    name: "David",
+    image: patient17,
+    story:
+      "My early scans after starting Livkey showed that the tumors were getting smaller. I also noticed that the persistent cough that had disrupted my sleep became less frequent. Better rest meant more energy during the day, and I gradually returned to working in my studio. The combination of scan results and real changes in how I felt made the response meaningful.",
+  },
+  {
+    name: "Omar",
+    image: patient18,
+    story:
+      "I came to Livkey after surgery, hoping to reduce the chance of the cancer returning. Each clear follow-up appointment gave my family and me a little more reassurance. I rebuilt my strength with regular walks and eventually joined my neighborhood football group again. Treatment became one part of life rather than the center of every conversation and decision.",
+  },
+  {
+    name: "Camille",
+    image: patient19,
+    story:
+      "Before Livkey, recurring symptoms made it hard to plan even a few days ahead. Once treatment began working, my scans stabilized and those symptoms became more manageable. I started meeting clients in person again and resumed Sunday lunches with my parents. The ability to keep commitments helped restore a sense of independence I had deeply missed.",
+  },
+  {
+    name: "Tessa",
+    image: patient20,
+    story:
+      "My oncologist recommended Livkey as part of my treatment plan, and later scans showed a strong response. As my strength returned, I moved from short walks around the block to longer hikes with my partner. I still approached each scan with nerves, but the progress allowed us to talk about future adventures instead of continually postponing them.",
+  },
+  {
+    name: "Henry",
+    image: patient21,
+    story:
+      "I started Livkey when the cancer was making ordinary tasks exhausting. Over the following months, imaging showed the disease had stopped progressing and my appetite began to return. I started cooking again and invited my family over for dinner. Being able to host everyone in my own home felt like a clear sign that life was opening up again.",
+  },
 ];
 
 function CloseIcon() {
@@ -368,7 +445,9 @@ export default function App() {
     setSelected(item);
   };
 
-  const patientStory = selected ? patientStories[(selected.id - 1) % patientStories.length] : null;
+  const patientStory = selected
+    ? patientStories[indications.findIndex((indication) => indication.id === selected.id)]
+    : null;
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#f5f5f4]">
