@@ -362,7 +362,7 @@ export default function App() {
               >
                 <span className="flex h-full flex-col">
                   <span className="tile-number font-bold">{item.id}</span>
-                  <span className="tile-symbol mt-[-2px] block font-extrabold leading-none tracking-[-0.07em]">
+                  <span className="tile-symbol mt-[-2px] block font-extrabold leading-none tracking-[0.04em]">
                     {item.symbol}
                   </span>
                   <span className="tile-label mt-auto block font-bold leading-[1.13]">
