@@ -389,10 +389,10 @@ export default function App() {
               >
                 <span className="flex h-full flex-col">
                   <span className="tile-number font-bold">{item.id}</span>
-                  <span className="tile-symbol mt-[-2px] block font-extrabold leading-none tracking-[0.04em]">
+                  <span className="tile-symbol mt-[-2px] block font-extrabold leading-none tracking-[0.04em] text-[100px]">
                     {item.symbol}
                   </span>
-                  <span className="tile-label mt-auto block font-bold leading-[1.13]">
+                  <span className="tile-label mt-auto block font-bold leading-[1.13] text-[8px]">
                     {item.name}
                   </span>
                 </span>
@@ -432,7 +432,10 @@ export default function App() {
               <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] opacity-80">
                 Indication {selected.id}
               </p>
-              <h2 id="modal-title" className="max-w-[85%] text-3xl font-extrabold leading-tight sm:text-4xl">
+              <p className="text-7xl font-extrabold leading-none tracking-[0.04em] sm:text-8xl">
+                {selected.symbol}
+              </p>
+              <h2 id="modal-title" className="mt-3 max-w-[85%] text-2xl font-extrabold leading-tight sm:text-3xl">
                 {selected.name}
               </h2>
               <div className="mt-7 h-px w-16 bg-white/60" />
