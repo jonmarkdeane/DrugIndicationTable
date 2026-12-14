@@ -229,25 +229,25 @@ const patientStories = [
       "Before Livkey, my cancer had continued to progress and I was worried about what came next. After several infusions, my scans showed that the tumors had started to shrink. I still had tired days, but I gradually returned to gardening and longer walks with my sister. Seeing that response gave me confidence to keep looking ahead, one appointment at a time.",
   },
   {
-    name: "Daniel",
+    name: "Claire",
     image: patient02,
     story:
       "I began Livkey when my previous treatment was no longer controlling the cancer. At my first scan review, my oncologist explained that the disease was stable. Later scans continued to show control, which meant more ordinary time with my family. I could plan dinners, take short trips, and think beyond the next appointment instead of letting cancer define every day.",
   },
   {
-    name: "Elena",
+    name: "Edward",
     image: patient03,
     story:
       "When I started Livkey, pain and fatigue had made my normal routine difficult. Over the following months, my scans showed a response and I began to feel more like myself. I had the energy to cook with my family again and return to part-time work. Treatment still required planning, but the improvement helped me regain independence that I thought I had lost.",
   },
   {
-    name: "James",
+    name: "Julia",
     image: patient04,
     story:
       "Before Livkey, each scan seemed to bring more difficult news. A few months into treatment, my care team showed me that several areas of cancer had become smaller. I noticed changes outside the scan room too: my appetite improved, I needed fewer afternoon rests, and I started meeting friends for coffee again. Those everyday moments made the progress feel real.",
   },
   {
-    name: "Amara",
+    name: "Amir",
     image: patient05,
     story:
       "My first scans after starting Livkey showed that the cancer had stopped growing. With continued treatment, that stability gave me room to focus on living rather than waiting for bad news. I returned to morning walks and began making plans with friends again. My partner says the biggest change was seeing my confidence return as each appointment confirmed that treatment was still helping.",
@@ -277,7 +277,7 @@ const patientStories = [
       "Livkey helped bring my cancer under control after a period of uncertainty. My scans remained stable across several appointments, and some of the symptoms that had interrupted my days became less intense. I resumed teaching a few classes, started taking evening walks, and had the energy to enjoy time with my family. Stability became something meaningful: space to live more fully.",
   },
   {
-    name: "Alex",
+    name: "Alice",
     image: patient10,
     story:
       "After starting Livkey, my follow-up scans showed that the cancer was responding. Over time, I regained enough strength to take on more at home and return to the photography projects I had paused. I still planned quieter days after an infusion, but treatment gave me back choices about how to spend my time. That sense of possibility became an important part of moving forward.",
@@ -460,7 +460,7 @@ export default function App() {
               <p className="mt-7 text-xs font-bold uppercase tracking-[0.16em] text-white/75">
                 DailyMed indication
               </p>
-              <p className="mt-3 text-sm font-medium leading-5 sm:text-base sm:leading-6">
+              <p className="mt-3 font-medium sm:text-base sm:leading-6 text-[14px] leading-[22px]">
                 {dailymedIndications[selected.id] ?? selected.summary}
               </p>
               <figure className="mt-9 flex items-stretch overflow-hidden bg-black/10">
