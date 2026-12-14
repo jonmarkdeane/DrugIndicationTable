@@ -217,10 +217,23 @@ function CloseIcon() {
   );
 }
 
+function ChevronIcon({ direction }: { direction: "up" | "down" }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className={`h-5 w-5 ${direction === "down" ? "rotate-180" : ""}`}
+    >
+      <path d="m6.5 14.5 5.5-5 5.5 5" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+    </svg>
+  );
+}
+
 export default function App() {
   const [selected, setSelected] = useState<Indication | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const modalContentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!selected) return;
@@ -245,10 +258,10 @@ export default function App() {
   };
 
   return (
-    <main className="min-h-screen bg-[#949494] px-4 py-6 sm:px-8 sm:py-9">
+    <main className="flex min-h-screen items-center justify-center bg-[#949494] px-4 py-6 sm:px-8 sm:py-9">
       <section
         aria-label="Cancer indications"
-        className="mx-auto max-w-[1440px] overflow-hidden rounded-[5px] border-[7px] border-[#171717] bg-[#f5f5f4] shadow-[0_3px_5px_rgba(0,0,0,0.5)] sm:border-[12px]"
+        className="w-full max-w-[1440px] overflow-hidden bg-[#f5f5f4] shadow-[0_3px_8px_rgba(0,0,0,0.16)]"
       >
         <div className="overflow-x-auto">
           <div className="mx-auto grid min-w-[850px] max-w-[1260px] grid-cols-7 grid-rows-4 gap-6 px-12 py-12 lg:gap-7 lg:px-16 lg:py-14">
@@ -292,7 +305,8 @@ export default function App() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-title"
-            className={`${groupClass[selected.group]} relative max-h-[86vh] w-full max-w-[700px] overflow-y-auto p-8 text-white shadow-[0_24px_70px_rgba(0,0,0,0.26)] sm:p-12`}
+            style={{ width: "min(86vw, 680px, 86vh)" }}
+            className={`${groupClass[selected.group]} relative aspect-square overflow-hidden text-white shadow-[0_24px_70px_rgba(0,0,0,0.26)]`}
           >
             <button
               ref={closeButtonRef}
@@ -303,18 +317,41 @@ export default function App() {
             >
               <CloseIcon />
             </button>
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] opacity-80">
-              Indication {selected.id}
-            </p>
-            <h2 id="modal-title" className="max-w-[85%] text-3xl font-extrabold leading-tight sm:text-4xl">
-              {selected.name}
-            </h2>
-            <div className="mt-7 h-px w-16 bg-white/60" />
-            <p className="mt-7 text-base font-medium leading-7 sm:text-lg sm:leading-8">{selected.summary}</p>
-            <p className="mt-7 text-sm leading-6 text-white/85">
-              This educational overview is not a substitute for medical advice. A healthcare professional can explain testing,
-              treatment options, and what they may mean for an individual patient.
-            </p>
+            <div
+              ref={modalContentRef}
+              className="modal-scroll h-full overflow-y-auto p-8 pr-20 sm:p-12 sm:pr-24"
+            >
+              <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] opacity-80">
+                Indication {selected.id}
+              </p>
+              <h2 id="modal-title" className="max-w-[85%] text-3xl font-extrabold leading-tight sm:text-4xl">
+                {selected.name}
+              </h2>
+              <div className="mt-7 h-px w-16 bg-white/60" />
+              <p className="mt-7 text-base font-medium leading-7 sm:text-lg sm:leading-8">{selected.summary}</p>
+              <p className="mt-7 text-sm leading-6 text-white/85">
+                This educational overview is not a substitute for medical advice. A healthcare professional can explain
+                testing, treatment options, and what they may mean for an individual patient.
+              </p>
+            </div>
+            <div className="absolute bottom-5 right-5 flex flex-col gap-2 sm:bottom-7 sm:right-7">
+              <button
+                type="button"
+                aria-label="Scroll modal content up"
+                onClick={() => modalContentRef.current?.scrollBy({ top: -180, behavior: "smooth" })}
+                className="grid h-10 w-10 place-items-center rounded-full border border-white/45 bg-white/15 text-white shadow-sm backdrop-blur-sm transition hover:bg-white hover:text-[#333] focus-visible:outline-white"
+              >
+                <ChevronIcon direction="up" />
+              </button>
+              <button
+                type="button"
+                aria-label="Scroll modal content down"
+                onClick={() => modalContentRef.current?.scrollBy({ top: 180, behavior: "smooth" })}
+                className="grid h-10 w-10 place-items-center rounded-full border border-white/45 bg-white/15 text-white shadow-sm backdrop-blur-sm transition hover:bg-white hover:text-[#333] focus-visible:outline-white"
+              >
+                <ChevronIcon direction="down" />
+              </button>
+            </div>
           </section>
         </div>
       )}
