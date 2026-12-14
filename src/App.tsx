@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import dailymedIndications from "./dailymedIndications";
 import originalArtwork from "./assets/pembro-elements-reference.svg";
 import patient01 from "./assets/patients/01.jpg";
 import patient02 from "./assets/patients/02.jpg";
@@ -409,7 +410,12 @@ export default function App() {
                 {selected.name}
               </h2>
               <div className="mt-7 h-px w-16 bg-white/60" />
-              <p className="mt-7 text-base font-medium leading-7 sm:text-lg sm:leading-8">{selected.summary}</p>
+              <p className="mt-7 text-xs font-bold uppercase tracking-[0.16em] text-white/75">
+                DailyMed indication
+              </p>
+              <p className="mt-3 text-base font-medium leading-7 sm:text-lg sm:leading-8">
+                {dailymedIndications[selected.id] ?? selected.summary}
+              </p>
               <figure className="mt-9 flex items-stretch overflow-hidden bg-black/10">
                 <figcaption className="flex min-w-0 flex-1 flex-col justify-center p-5 sm:p-7">
                   <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/75">Patient story</p>
