@@ -224,61 +224,61 @@ const patientStories = [
     name: "Maya",
     image: patient01,
     story:
-      "Before starting pembrolizumab, I brought a notebook to my oncology visits and wrote down every question I had about infusions and follow-up scans. My sister came with me and kept track of the answers. When fatigue made afternoons difficult, my care team helped me adjust my routine. Each appointment felt more manageable because I knew what to expect and who to call.",
+      "Before Livkey, my cancer had continued to progress and I was worried about what came next. After several infusions, my scans showed that the tumors had started to shrink. I still had tired days, but I gradually returned to gardening and longer walks with my sister. Seeing that response gave me confidence to keep looking ahead, one appointment at a time.",
   },
   {
     name: "Daniel",
     image: patient02,
     story:
-      "My first pembrolizumab infusion felt like a major step, but the nurses explained the process before we began. I kept a simple diary of my energy, appetite, and any new symptoms to discuss at each visit. Between scans, I focused on short walks and family dinners. Having a clear plan for reporting changes helped me feel involved in my care.",
+      "I began Livkey when my previous treatment was no longer controlling the cancer. At my first scan review, my oncologist explained that the disease was stable. Later scans continued to show control, which meant more ordinary time with my family. I could plan dinners, take short trips, and think beyond the next appointment instead of letting cancer define every day.",
   },
   {
     name: "Elena",
     image: patient03,
     story:
-      "The amount of information after my diagnosis initially felt overwhelming. Before pembrolizumab, my oncologist walked me through what treatment days and monitoring could look like. My family and I made a shared calendar for infusions, blood tests, and scans. When I developed an itchy rash, I contacted the clinic promptly, and the team guided me through the next steps.",
+      "When I started Livkey, pain and fatigue had made my normal routine difficult. Over the following months, my scans showed a response and I began to feel more like myself. I had the energy to cook with my family again and return to part-time work. Treatment still required planning, but the improvement helped me regain independence that I thought I had lost.",
   },
   {
     name: "James",
     image: patient04,
     story:
-      "I tried to keep some normal rhythm around my pembrolizumab appointments. A friend drove me to the infusion center, and afterward we would stop for coffee if I had the energy. I learned to be honest about fatigue instead of pushing through it. Regular check-ins and scan reviews with my oncologist gave me space to ask questions and understand each stage of the journey.",
+      "Before Livkey, each scan seemed to bring more difficult news. A few months into treatment, my care team showed me that several areas of cancer had become smaller. I noticed changes outside the scan room too: my appetite improved, I needed fewer afternoon rests, and I started meeting friends for coffee again. Those everyday moments made the progress feel real.",
   },
   {
     name: "Amara",
     image: patient05,
     story:
-      "I became more confident when I understood why blood work, scans, and symptom checks were part of pembrolizumab treatment. I kept a folder with my results and a list of questions for my oncologist. On difficult weeks, my partner handled meals and transportation. Being open about changes in how I felt allowed my care team to respond quickly and helped me remain an active partner.",
+      "My first scans after starting Livkey showed that the cancer had stopped growing. With continued treatment, that stability gave me room to focus on living rather than waiting for bad news. I returned to morning walks and began making plans with friends again. My partner says the biggest change was seeing my confidence return as each appointment confirmed that treatment was still helping.",
   },
   {
     name: "Noah",
     image: patient06,
     story:
-      "There were good days and difficult ones during pembrolizumab treatment. On infusion mornings, I packed headphones, water, and something to read. Fatigue sometimes changed my plans, so I began setting smaller goals and accepting help from friends. I recorded symptoms between visits and reviewed them with the nurses. Marking each completed cycle on my calendar gave me a welcome sense of progress.",
+      "I started Livkey hoping for more time without the cancer advancing. When my follow-up imaging showed a reduction in the tumors, it felt like I could breathe again. My symptoms eased enough for me to spend more time outdoors and attend my daughter's graduation. I still paced myself around treatment days, but I was able to be present for milestones that mattered.",
   },
   {
     name: "Sofia",
     image: patient07,
     story:
-      "My support network became an important part of my pembrolizumab journey. We created a shared calendar for infusions, lab appointments, meals, and school pickups. I used a phone note to track fatigue and changes in my skin so I could describe them accurately to my care team. Knowing the practical details were covered gave me more energy for rest and time with my family.",
+      "Before Livkey, I was short of breath and had stepped away from many family activities. As treatment continued and my scans showed improvement, everyday tasks slowly became easier. I could walk my children to school and join weekend outings again. My family still helped around infusion days, but Livkey gave us more shared time that felt active, hopeful, and normal.",
   },
   {
     name: "Marcus",
     image: patient08,
     story:
-      "I learned that it was okay to pause and ask the same question twice. Before beginning pembrolizumab, I asked my oncologist to explain the treatment goals and how we would review my scans. I brought my partner to result appointments so we could listen together. Keeping track of new symptoms and discussing them early made each decision feel more manageable and kept my priorities in the conversation.",
+      "My oncologist recommended Livkey after testing helped clarify my treatment options. The first scan showed stable disease, and the next showed a partial response. For me, that meant less discomfort and more energy for the people and activities I care about. I returned to coaching at the local club and stopped organizing my entire life around how cancer might limit me.",
   },
   {
     name: "Priya",
     image: patient09,
     story:
-      "Keeping parts of my usual routine helped me feel grounded through pembrolizumab treatment. I scheduled gentle walks on days when my energy was better and made quieter plans after infusions. Music helped during clinic visits, while a symptom journal helped during conversations with my nurses. At each scan review, I asked what the results meant for the next phase of my treatment plan.",
+      "Livkey helped bring my cancer under control after a period of uncertainty. My scans remained stable across several appointments, and some of the symptoms that had interrupted my days became less intense. I resumed teaching a few classes, started taking evening walks, and had the energy to enjoy time with my family. Stability became something meaningful: space to live more fully.",
   },
   {
     name: "Alex",
     image: patient10,
     story:
-      "I focused on the next step rather than trying to solve everything at once. Before each pembrolizumab infusion, I reviewed recent symptoms with the nursing team and asked what changes needed attention. My family helped with transport and meals when fatigue set in. Honest conversations after blood tests and scans helped me understand the plan, prepare for the next visit, and feel supported throughout treatment.",
+      "After starting Livkey, my follow-up scans showed that the cancer was responding. Over time, I regained enough strength to take on more at home and return to the photography projects I had paused. I still planned quieter days after an infusion, but treatment gave me back choices about how to spend my time. That sense of possibility became an important part of moving forward.",
   },
 ];
 
