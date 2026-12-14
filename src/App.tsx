@@ -224,61 +224,61 @@ const patientStories = [
     name: "Maya",
     image: patient01,
     story:
-      "I started bringing a notebook to every appointment. Writing down my questions helped me feel prepared, and leaning on the people close to me reminded me that I did not have to navigate everything alone.",
+      "Before starting pembrolizumab, I brought a notebook to my oncology visits and wrote down every question I had about infusions and follow-up scans. My sister came with me and kept track of the answers. When fatigue made afternoons difficult, my care team helped me adjust my routine. Each appointment felt more manageable because I knew what to expect and who to call.",
   },
   {
     name: "Daniel",
     image: patient02,
     story:
-      "My care team encouraged me to take things one conversation at a time. I learned to ask for clear explanations, make space for rest, and keep the routines that helped each day feel like my own.",
+      "My first pembrolizumab infusion felt like a major step, but the nurses explained the process before we began. I kept a simple diary of my energy, appetite, and any new symptoms to discuss at each visit. Between scans, I focused on short walks and family dinners. Having a clear plan for reporting changes helped me feel involved in my care.",
   },
   {
     name: "Elena",
     image: patient03,
     story:
-      "At first, the amount of information felt overwhelming. Building a simple list of priorities with my family helped me focus on what mattered most and speak openly with my doctors.",
+      "The amount of information after my diagnosis initially felt overwhelming. Before pembrolizumab, my oncologist walked me through what treatment days and monitoring could look like. My family and I made a shared calendar for infusions, blood tests, and scans. When I developed an itchy rash, I contacted the clinic promptly, and the team guided me through the next steps.",
   },
   {
     name: "James",
     image: patient04,
     story:
-      "Staying connected to friends gave me something familiar to look forward to. I found that sharing how I was feeling made it easier for others to support me in practical, meaningful ways.",
+      "I tried to keep some normal rhythm around my pembrolizumab appointments. A friend drove me to the infusion center, and afterward we would stop for coffee if I had the energy. I learned to be honest about fatigue instead of pushing through it. Regular check-ins and scan reviews with my oncologist gave me space to ask questions and understand each stage of the journey.",
   },
   {
     name: "Amara",
     image: patient05,
     story:
-      "I became more confident once I understood the purpose of each test and appointment. Asking questions helped me become an active partner in decisions about my care.",
+      "I became more confident when I understood why blood work, scans, and symptom checks were part of pembrolizumab treatment. I kept a folder with my results and a list of questions for my oncologist. On difficult weeks, my partner handled meals and transportation. Being open about changes in how I felt allowed my care team to respond quickly and helped me remain an active partner.",
   },
   {
     name: "Noah",
     image: patient06,
     story:
-      "There were good days and difficult ones. Setting small goals, accepting help, and celebrating progress gave me a sense of momentum throughout treatment.",
+      "There were good days and difficult ones during pembrolizumab treatment. On infusion mornings, I packed headphones, water, and something to read. Fatigue sometimes changed my plans, so I began setting smaller goals and accepting help from friends. I recorded symptoms between visits and reviewed them with the nurses. Marking each completed cycle on my calendar gave me a welcome sense of progress.",
   },
   {
     name: "Sofia",
     image: patient07,
     story:
-      "My support network became an important part of my care. We created a shared calendar for appointments and meals, which gave me more energy to focus on recovery.",
+      "My support network became an important part of my pembrolizumab journey. We created a shared calendar for infusions, lab appointments, meals, and school pickups. I used a phone note to track fatigue and changes in my skin so I could describe them accurately to my care team. Knowing the practical details were covered gave me more energy for rest and time with my family.",
   },
   {
     name: "Marcus",
     image: patient08,
     story:
-      "I learned that it was okay to pause and ask the same question twice. Understanding my options made each decision feel more manageable and helped me communicate what mattered to me.",
+      "I learned that it was okay to pause and ask the same question twice. Before beginning pembrolizumab, I asked my oncologist to explain the treatment goals and how we would review my scans. I brought my partner to result appointments so we could listen together. Keeping track of new symptoms and discussing them early made each decision feel more manageable and kept my priorities in the conversation.",
   },
   {
     name: "Priya",
     image: patient09,
     story:
-      "Keeping parts of my usual routine helped me feel grounded. Short walks, music, and regular conversations with my care team became small but important parts of each week.",
+      "Keeping parts of my usual routine helped me feel grounded through pembrolizumab treatment. I scheduled gentle walks on days when my energy was better and made quieter plans after infusions. Music helped during clinic visits, while a symptom journal helped during conversations with my nurses. At each scan review, I asked what the results meant for the next phase of my treatment plan.",
   },
   {
     name: "Alex",
     image: patient10,
     story:
-      "I focused on taking the next step rather than trying to solve everything at once. Honest conversations with my family and care team helped me feel informed and supported.",
+      "I focused on the next step rather than trying to solve everything at once. Before each pembrolizumab infusion, I reviewed recent symptoms with the nursing team and asked what changes needed attention. My family helped with transport and meals when fatigue set in. Honest conversations after blood tests and scans helped me understand the plan, prepare for the next visit, and feel supported throughout treatment.",
   },
 ];
 
