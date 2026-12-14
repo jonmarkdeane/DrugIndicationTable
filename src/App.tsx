@@ -1,5 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import originalArtwork from "./assets/pembro-elements-reference.svg";
+import patient01 from "./assets/patients/01.jpg";
+import patient02 from "./assets/patients/02.jpg";
+import patient03 from "./assets/patients/03.jpg";
+import patient04 from "./assets/patients/04.jpg";
+import patient05 from "./assets/patients/05.jpg";
+import patient06 from "./assets/patients/06.jpg";
+import patient07 from "./assets/patients/07.jpg";
+import patient08 from "./assets/patients/08.jpg";
+import patient09 from "./assets/patients/09.jpg";
+import patient10 from "./assets/patients/10.jpg";
 
 type Indication = {
   id: number;
@@ -209,6 +219,69 @@ const groupClass = {
   biomarker: "bg-[#a3af28]",
 };
 
+const patientStories = [
+  {
+    name: "Maya",
+    image: patient01,
+    story:
+      "I started bringing a notebook to every appointment. Writing down my questions helped me feel prepared, and leaning on the people close to me reminded me that I did not have to navigate everything alone.",
+  },
+  {
+    name: "Daniel",
+    image: patient02,
+    story:
+      "My care team encouraged me to take things one conversation at a time. I learned to ask for clear explanations, make space for rest, and keep the routines that helped each day feel like my own.",
+  },
+  {
+    name: "Elena",
+    image: patient03,
+    story:
+      "At first, the amount of information felt overwhelming. Building a simple list of priorities with my family helped me focus on what mattered most and speak openly with my doctors.",
+  },
+  {
+    name: "James",
+    image: patient04,
+    story:
+      "Staying connected to friends gave me something familiar to look forward to. I found that sharing how I was feeling made it easier for others to support me in practical, meaningful ways.",
+  },
+  {
+    name: "Amara",
+    image: patient05,
+    story:
+      "I became more confident once I understood the purpose of each test and appointment. Asking questions helped me become an active partner in decisions about my care.",
+  },
+  {
+    name: "Noah",
+    image: patient06,
+    story:
+      "There were good days and difficult ones. Setting small goals, accepting help, and celebrating progress gave me a sense of momentum throughout treatment.",
+  },
+  {
+    name: "Sofia",
+    image: patient07,
+    story:
+      "My support network became an important part of my care. We created a shared calendar for appointments and meals, which gave me more energy to focus on recovery.",
+  },
+  {
+    name: "Marcus",
+    image: patient08,
+    story:
+      "I learned that it was okay to pause and ask the same question twice. Understanding my options made each decision feel more manageable and helped me communicate what mattered to me.",
+  },
+  {
+    name: "Priya",
+    image: patient09,
+    story:
+      "Keeping parts of my usual routine helped me feel grounded. Short walks, music, and regular conversations with my care team became small but important parts of each week.",
+  },
+  {
+    name: "Alex",
+    image: patient10,
+    story:
+      "I focused on taking the next step rather than trying to solve everything at once. Honest conversations with my family and care team helped me feel informed and supported.",
+  },
+];
+
 function CloseIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" className="h-8 w-8">
@@ -258,6 +331,8 @@ export default function App() {
     setSelected(item);
   };
 
+  const patientStory = selected ? patientStories[(selected.id - 1) % patientStories.length] : null;
+
   return (
     <main className="flex min-h-screen items-center justify-center bg-white">
       <section
@@ -300,7 +375,7 @@ export default function App() {
         </div>
       </section>
 
-      {selected && (
+      {selected && patientStory && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-white/72 p-5 backdrop-blur-[1px]"
           onMouseDown={(event) => {
@@ -335,10 +410,21 @@ export default function App() {
               </h2>
               <div className="mt-7 h-px w-16 bg-white/60" />
               <p className="mt-7 text-base font-medium leading-7 sm:text-lg sm:leading-8">{selected.summary}</p>
-              <p className="mt-7 text-sm leading-6 text-white/85">
-                This educational overview is not a substitute for medical advice. A healthcare professional can explain
-                testing, treatment options, and what they may mean for an individual patient.
-              </p>
+              <figure className="mt-9 overflow-hidden bg-black/10">
+                <img
+                  src={patientStory.image}
+                  alt={`${patientStory.name}, sharing their patient story`}
+                  className="aspect-[16/10] w-full object-cover"
+                />
+                <figcaption className="p-5 sm:p-6">
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/75">Patient story</p>
+                  <h3 className="mt-1 text-xl font-extrabold">{patientStory.name}&apos;s story</h3>
+                  <p className="mt-1 text-xs font-semibold text-white/70">Living with {selected.name}</p>
+                  <blockquote className="mt-3 text-sm font-medium leading-6 text-white/90 sm:text-base sm:leading-7">
+                    “{patientStory.story}”
+                  </blockquote>
+                </figcaption>
+              </figure>
             </div>
             <div className="absolute bottom-5 right-5 flex flex-col gap-2 sm:bottom-7 sm:right-7">
               <button
