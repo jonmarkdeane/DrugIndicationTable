@@ -413,7 +413,7 @@ export default function App() {
               <p className="mt-7 text-xs font-bold uppercase tracking-[0.16em] text-white/75">
                 DailyMed indication
               </p>
-              <p className="mt-3 text-base font-medium leading-7 sm:text-lg sm:leading-8">
+              <p className="mt-3 text-sm font-medium leading-5 sm:text-base sm:leading-6">
                 {dailymedIndications[selected.id] ?? selected.summary}
               </p>
               <figure className="mt-9 flex items-stretch overflow-hidden bg-black/10">
