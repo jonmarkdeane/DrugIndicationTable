@@ -258,15 +258,15 @@ export default function App() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#949494] px-4 py-6 sm:px-8 sm:py-9">
+    <main className="flex min-h-screen items-center justify-center bg-white">
       <section
         aria-label="Cancer indications"
-        className="w-full max-w-[1440px] overflow-hidden bg-[#f5f5f4] shadow-[0_3px_8px_rgba(0,0,0,0.16)]"
+        className="w-[min(100vw,177vh)] overflow-hidden bg-[#f5f5f4]"
       >
-        <div className="overflow-x-auto">
-          <div className="mx-auto grid min-w-[850px] max-w-[1260px] grid-cols-7 grid-rows-4 gap-6 px-12 py-12 lg:gap-7 lg:px-16 lg:py-14">
+        <div>
+          <div className="mx-auto grid w-full grid-cols-7 grid-rows-4 gap-[clamp(5px,1.5vw,28px)] px-[clamp(10px,4.4vw,72px)] py-[clamp(10px,3.8vw,60px)]">
             <div className="col-start-3 col-end-6 row-start-1 row-end-3 flex items-center justify-center" aria-label="Livkey">
-              <div className="translate-y-[-2px] text-[74px] font-extrabold leading-none tracking-[-0.075em] text-[#222] lg:text-[94px]">
+              <div className="translate-y-[-2px] text-[clamp(28px,6.5vw,110px)] font-extrabold leading-none tracking-[-0.075em] text-[#222]">
                 Liv<span className="text-[#a5af29]">/key</span>
               </div>
             </div>
@@ -276,15 +276,15 @@ export default function App() {
                 key={item.id}
                 type="button"
                 onClick={(event) => openDetails(item, event.currentTarget)}
-                className={`${item.position} ${groupClass[item.group]} group aspect-square min-w-0 p-3 text-left text-white transition duration-200 hover:z-10 hover:-translate-y-1 hover:shadow-[0_12px_22px_rgba(0,0,0,0.2)] focus-visible:z-10 focus-visible:outline-white focus-visible:outline-offset-4 lg:p-4`}
+                className={`${item.position} ${groupClass[item.group]} group aspect-square min-w-0 p-[clamp(4px,1vw,17px)] text-left text-white transition duration-200 hover:z-10 hover:-translate-y-1 hover:shadow-[0_12px_22px_rgba(0,0,0,0.2)] focus-visible:z-10 focus-visible:outline-white focus-visible:outline-offset-4`}
                 aria-label={`View details for ${item.name}`}
               >
                 <span className="flex h-full flex-col">
-                  <span className="text-[9px] font-bold">{item.id}</span>
-                  <span className="mt-[-2px] block text-[52px] font-extrabold leading-none tracking-[-0.07em] lg:text-[64px]">
+                  <span className="text-[clamp(4px,0.55vw,10px)] font-bold">{item.id}</span>
+                  <span className="mt-[-2px] block text-[clamp(18px,4.2vw,70px)] font-extrabold leading-none tracking-[-0.07em]">
                     {item.symbol}
                   </span>
-                  <span className="mt-auto block text-[8px] font-bold leading-[1.13] lg:text-[9px]">
+                  <span className="mt-auto block text-[clamp(3.5px,0.58vw,10px)] font-bold leading-[1.13]">
                     {item.name}
                   </span>
                 </span>
