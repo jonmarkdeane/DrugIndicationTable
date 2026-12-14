@@ -17,20 +17,19 @@
   }
 
   .indication-tile {
-    container-type: inline-size;
-    padding: 9cqw;
+    padding: min(0.85vw, 1.5vh);
   }
 
   .tile-number {
-    font-size: 6cqw;
+    font-size: min(0.55vw, 0.97vh);
   }
 
   .tile-symbol {
-    font-size: 47cqw;
+    font-size: min(4.2vw, 7.43vh);
   }
 
   .tile-label {
-    font-size: 6cqw;
+    font-size: min(0.55vw, 0.97vh);
   }
 
   .modal-scroll {
