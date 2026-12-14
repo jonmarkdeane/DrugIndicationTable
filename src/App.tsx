@@ -334,7 +334,7 @@ export default function App() {
   const patientStory = selected ? patientStories[(selected.id - 1) % patientStories.length] : null;
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-white">
+    <main className="flex min-h-screen items-center justify-center bg-[#f5f5f4]">
       <section
         aria-label="Cancer indications"
         className="w-[min(100vw,177vh)] overflow-hidden bg-[#f5f5f4]"
