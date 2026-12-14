@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import originalArtwork from "./assets/pembro-elements-reference.svg";
 
 type Indication = {
   id: number;
@@ -266,9 +267,14 @@ export default function App() {
         <div>
           <div className="mx-auto grid w-full grid-cols-7 grid-rows-4 gap-[clamp(5px,1.5vw,28px)] px-[clamp(10px,4.4vw,72px)] py-[clamp(10px,3.8vw,60px)]">
             <div className="col-start-3 col-end-6 row-start-1 row-end-3 flex items-center justify-center" aria-label="Livkey">
-              <div className="translate-y-[-2px] text-[clamp(28px,6.5vw,110px)] font-extrabold leading-none tracking-[-0.075em] text-[#222]">
-                Liv<span className="text-[#a5af29]">/key</span>
-              </div>
+              <svg
+                role="img"
+                aria-label="Livkey"
+                viewBox="975 326 553 174"
+                className="w-[90%]"
+              >
+                <image href={originalArtwork} width="2502.84" height="1407.85" />
+              </svg>
             </div>
 
             {indications.map((item) => (
