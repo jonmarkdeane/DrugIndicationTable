@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import dailymedIndications from "./dailymedIndications";
 import originalArtwork from "./assets/pembro-elements-reference.svg";
 import patient01 from "./assets/patients/01.jpg";
@@ -307,6 +308,7 @@ function ChevronIcon({ direction }: { direction: "up" | "down" }) {
 export default function App() {
   const [selected, setSelected] = useState<Indication | null>(null);
   const [hasModalOverflow, setHasModalOverflow] = useState(false);
+  const [modalOrigin, setModalOrigin] = useState({ x: 0, y: 0, scaleX: 1, scaleY: 1 });
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
   const modalContentRef = useRef<HTMLDivElement>(null);
@@ -354,6 +356,14 @@ export default function App() {
   }, [selected]);
 
   const openDetails = (item: Indication, trigger: HTMLButtonElement) => {
+    const tile = trigger.getBoundingClientRect();
+    const modalSize = Math.min(window.innerWidth * 0.846, 918, window.innerHeight * 0.846);
+    setModalOrigin({
+      x: tile.left + tile.width / 2 - window.innerWidth / 2,
+      y: tile.top + tile.height / 2 - window.innerHeight / 2,
+      scaleX: tile.width / modalSize,
+      scaleY: tile.height / modalSize,
+    });
     lastTriggerRef.current = trigger;
     setSelected(item);
   };
@@ -404,7 +414,7 @@ export default function App() {
 
       {selected && patientStory && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-white/72 p-5 backdrop-blur-[1px]"
+          className="modal-backdrop-enter fixed inset-0 z-50 flex items-center justify-center bg-white/72 p-5 backdrop-blur-[1px]"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) setSelected(null);
           }}
@@ -413,8 +423,16 @@ export default function App() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-title"
-            style={{ width: "min(84.6vw, 918px, 84.6vh)" }}
-            className={`${groupClass[selected.group]} relative aspect-square overflow-hidden text-white shadow-[0_24px_70px_rgba(0,0,0,0.26)]`}
+            style={
+              {
+                width: "min(84.6vw, 918px, 84.6vh)",
+                "--modal-origin-x": `${modalOrigin.x}px`,
+                "--modal-origin-y": `${modalOrigin.y}px`,
+                "--modal-origin-scale-x": modalOrigin.scaleX,
+                "--modal-origin-scale-y": modalOrigin.scaleY,
+              } as CSSProperties
+            }
+            className={`${groupClass[selected.group]} modal-from-tile relative aspect-square overflow-hidden text-white shadow-[0_24px_70px_rgba(0,0,0,0.26)]`}
           >
             <button
               ref={closeButtonRef}
