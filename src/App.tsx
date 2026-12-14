@@ -382,6 +382,21 @@ function ChevronIcon({ direction }: { direction: "up" | "down" }) {
   );
 }
 
+function SideArrowIcon({ direction }: { direction: "left" | "right" }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6">
+      <path
+        d={direction === "left" ? "m14.5 6.5-5.5 5.5 5.5 5.5" : "m9.5 6.5 5.5 5.5-5.5 5.5"}
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+      />
+    </svg>
+  );
+}
+
 export default function App() {
   const [selected, setSelected] = useState<Indication | null>(null);
   const [hasModalOverflow, setHasModalOverflow] = useState(false);
@@ -445,6 +460,14 @@ export default function App() {
     setSelected(item);
   };
 
+  const navigateIndication = (direction: -1 | 1) => {
+    if (!selected) return;
+    const currentIndex = indications.findIndex((indication) => indication.id === selected.id);
+    const nextIndex = (currentIndex + direction + indications.length) % indications.length;
+    modalContentRef.current?.scrollTo({ top: 0 });
+    setSelected(indications[nextIndex]);
+  };
+
   const patientStory = selected
     ? patientStories[indications.findIndex((indication) => indication.id === selected.id)]
     : null;
@@ -498,7 +521,8 @@ export default function App() {
             if (event.target === event.currentTarget) setSelected(null);
           }}
         >
-          <section
+          <div className="relative w-fit">
+            <section
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-title"
@@ -578,7 +602,24 @@ export default function App() {
                 </button>
               </div>
             )}
-          </section>
+            </section>
+            <button
+              type="button"
+              onClick={() => navigateIndication(-1)}
+              aria-label="View previous indication"
+              className="absolute left-2 top-1/2 z-20 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/95 text-[#252525] shadow-[0_8px_30px_rgba(0,0,0,0.22)] transition hover:scale-105 hover:bg-white focus-visible:outline-[#252525] sm:left-0 sm:-translate-x-[calc(100%+16px)]"
+            >
+              <SideArrowIcon direction="left" />
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateIndication(1)}
+              aria-label="View next indication"
+              className="absolute right-2 top-1/2 z-20 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/95 text-[#252525] shadow-[0_8px_30px_rgba(0,0,0,0.22)] transition hover:scale-105 hover:bg-white focus-visible:outline-[#252525] sm:right-0 sm:translate-x-[calc(100%+16px)]"
+            >
+              <SideArrowIcon direction="right" />
+            </button>
+          </div>
         </div>
       )}
     </main>
