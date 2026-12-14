@@ -33,17 +33,11 @@
   }
 
   .modal-scroll {
-    scrollbar-color: rgb(255 255 255 / 45%) transparent;
-    scrollbar-width: thin;
+    scrollbar-width: none;
   }
 
   .modal-scroll::-webkit-scrollbar {
-    width: 5px;
-  }
-
-  .modal-scroll::-webkit-scrollbar-thumb {
-    border-radius: 999px;
-    background: rgb(255 255 255 / 45%);
+    display: none;
   }
 
   :where(a, button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {
