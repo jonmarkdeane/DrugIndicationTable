@@ -1,3 +1,323 @@
+import { useEffect, useRef, useState } from "react";
+
+type Indication = {
+  id: number;
+  symbol: string;
+  name: string;
+  group: "solid" | "blood" | "digestive" | "biomarker";
+  position: string;
+  summary: string;
+};
+
+const indications: Indication[] = [
+  {
+    id: 1,
+    symbol: "Me",
+    name: "Melanoma",
+    group: "solid",
+    position: "col-start-1 row-start-1",
+    summary:
+      "Melanoma is a cancer that develops from pigment-producing melanocytes. Immunotherapy may help the immune system recognize and attack melanoma cells in appropriate patients.",
+  },
+  {
+    id: 2,
+    symbol: "Lu",
+    name: "Non-Small Cell Lung Cancer",
+    group: "digestive",
+    position: "col-start-6 row-start-1",
+    summary:
+      "Non-small cell lung cancer is the most common type of lung cancer. Treatment choices may be informed by stage, tumor characteristics, and biomarker testing.",
+  },
+  {
+    id: 3,
+    symbol: "Ms",
+    name: "Malignant Pleural Mesothelioma",
+    group: "biomarker",
+    position: "col-start-7 row-start-1",
+    summary:
+      "Malignant pleural mesothelioma is a rare cancer affecting the lining of the lungs. Care is typically planned by a multidisciplinary team.",
+  },
+  {
+    id: 4,
+    symbol: "Sq",
+    name: "Head and Neck Squamous Cell Cancer",
+    group: "solid",
+    position: "col-start-1 row-start-2",
+    summary:
+      "This cancer begins in the squamous cells lining areas of the head and neck. The location, stage, and biomarker profile help guide treatment.",
+  },
+  {
+    id: 5,
+    symbol: "Hk",
+    name: "Classical Hodgkin Lymphoma",
+    group: "blood",
+    position: "col-start-2 row-start-2",
+    summary:
+      "Classical Hodgkin lymphoma is a cancer of the lymphatic system. It is distinguished by characteristic Reed–Sternberg cells and is often highly treatable.",
+  },
+  {
+    id: 6,
+    symbol: "Ly",
+    name: "Primary Mediastinal Large B-Cell Lymphoma",
+    group: "digestive",
+    position: "col-start-6 row-start-2",
+    summary:
+      "Primary mediastinal large B-cell lymphoma is an aggressive lymphoma that commonly develops behind the breastbone in the mediastinum.",
+  },
+  {
+    id: 7,
+    symbol: "Ur",
+    name: "Urothelial Cancer",
+    group: "biomarker",
+    position: "col-start-7 row-start-2",
+    summary:
+      "Urothelial cancer most often begins in the bladder lining, but can occur elsewhere in the urinary tract. Stage and prior treatment influence care options.",
+  },
+  {
+    id: 8,
+    symbol: "Rd",
+    name: "Microsatellite Instability-High or Mismatch Repair Deficient Cancer",
+    group: "solid",
+    position: "col-start-1 row-start-3",
+    summary:
+      "MSI-H and dMMR describe tumors with impaired DNA repair. These biomarkers may appear across multiple cancer types and can help inform treatment decisions.",
+  },
+  {
+    id: 9,
+    symbol: "Co",
+    name: "MSI-H or dMMR Colorectal Cancer",
+    group: "blood",
+    position: "col-start-2 row-start-3",
+    summary:
+      "A subset of colorectal cancers has high microsatellite instability or deficient mismatch repair. Testing can reveal important information about tumor biology.",
+  },
+  {
+    id: 10,
+    symbol: "Ga",
+    name: "Gastric Cancer",
+    group: "blood",
+    position: "col-start-3 row-start-3",
+    summary:
+      "Gastric cancer begins in the stomach. Its location, stage, histology, and biomarker results help clinicians develop an individual treatment plan.",
+  },
+  {
+    id: 11,
+    symbol: "Es",
+    name: "Esophageal Cancer",
+    group: "digestive",
+    position: "col-start-4 row-start-3",
+    summary:
+      "Esophageal cancer starts in the tube connecting the throat and stomach. The two main types are squamous cell carcinoma and adenocarcinoma.",
+  },
+  {
+    id: 12,
+    symbol: "Ce",
+    name: "Cervical Cancer",
+    group: "digestive",
+    position: "col-start-5 row-start-3",
+    summary:
+      "Cervical cancer develops in cells of the cervix and is often associated with persistent high-risk HPV infection. Screening can detect changes early.",
+  },
+  {
+    id: 13,
+    symbol: "He",
+    name: "Hepatocellular Carcinoma",
+    group: "digestive",
+    position: "col-start-6 row-start-3",
+    summary:
+      "Hepatocellular carcinoma is the most common primary liver cancer. Liver function, cancer stage, and overall health are central to treatment planning.",
+  },
+  {
+    id: 14,
+    symbol: "Bi",
+    name: "Biliary Tract Cancer",
+    group: "biomarker",
+    position: "col-start-7 row-start-3",
+    summary:
+      "Biliary tract cancers arise in the bile ducts or gallbladder. Molecular testing may identify tumor features that help guide therapy.",
+  },
+  {
+    id: 15,
+    symbol: "Mk",
+    name: "Merkel Cell Carcinoma",
+    group: "solid",
+    position: "col-start-1 row-start-4",
+    summary:
+      "Merkel cell carcinoma is a rare, aggressive skin cancer. It often appears as a painless, rapidly growing nodule on sun-exposed skin.",
+  },
+  {
+    id: 16,
+    symbol: "Re",
+    name: "Renal Cell Carcinoma",
+    group: "blood",
+    position: "col-start-2 row-start-4",
+    summary:
+      "Renal cell carcinoma is the most common kidney cancer in adults. Treatment depends on whether it is localized or has spread beyond the kidney.",
+  },
+  {
+    id: 17,
+    symbol: "En",
+    name: "Endometrial Carcinoma",
+    group: "blood",
+    position: "col-start-3 row-start-4",
+    summary:
+      "Endometrial carcinoma begins in the lining of the uterus. Tumor grade, stage, histology, and molecular profile can all shape care.",
+  },
+  {
+    id: 18,
+    symbol: "Mu",
+    name: "Tumor Mutational Burden-High Cancer",
+    group: "digestive",
+    position: "col-start-4 row-start-4",
+    summary:
+      "Tumor mutational burden measures the number of mutations in tumor DNA. A high result is a biomarker that may be relevant across solid tumor types.",
+  },
+  {
+    id: 19,
+    symbol: "Cu",
+    name: "Cutaneous Squamous Cell Carcinoma",
+    group: "digestive",
+    position: "col-start-5 row-start-4",
+    summary:
+      "Cutaneous squamous cell carcinoma begins in the skin's squamous cells. Most cases are found early, though some can become locally advanced or spread.",
+  },
+  {
+    id: 20,
+    symbol: "Br",
+    name: "Triple-Negative Breast Cancer",
+    group: "digestive",
+    position: "col-start-6 row-start-4",
+    summary:
+      "Triple-negative breast cancer lacks estrogen and progesterone receptors and excess HER2. Biomarker testing can help identify treatment approaches.",
+  },
+  {
+    id: 23,
+    symbol: "Ov",
+    name: "Ovarian Cancer",
+    group: "biomarker",
+    position: "col-start-7 row-start-4",
+    summary:
+      "Ovarian cancer can begin in the ovaries, fallopian tubes, or peritoneum. The tumor type, stage, genetics, and biomarkers help guide care.",
+  },
+];
+
+const groupClass = {
+  solid: "bg-[#d46456]",
+  blood: "bg-[#045e6b]",
+  digestive: "bg-[#6ab9b1]",
+  biomarker: "bg-[#a3af28]",
+};
+
+function CloseIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-8 w-8">
+      <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" strokeWidth="2" />
+      <path d="m8.5 8.5 7 7m0-7-7 7" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
+    </svg>
+  );
+}
+
 export default function App() {
-  return <div className="min-h-screen flex items-center justify-center"></div>
+  const [selected, setSelected] = useState<Indication | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (!selected) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+      lastTriggerRef.current?.focus();
+    };
+  }, [selected]);
+
+  const openDetails = (item: Indication, trigger: HTMLButtonElement) => {
+    lastTriggerRef.current = trigger;
+    setSelected(item);
+  };
+
+  return (
+    <main className="min-h-screen bg-[#949494] px-4 py-6 sm:px-8 sm:py-9">
+      <section
+        aria-label="Cancer indications"
+        className="mx-auto max-w-[1440px] overflow-hidden rounded-[5px] border-[7px] border-[#171717] bg-[#f5f5f4] shadow-[0_3px_5px_rgba(0,0,0,0.5)] sm:border-[12px]"
+      >
+        <div className="overflow-x-auto">
+          <div className="mx-auto grid min-w-[850px] max-w-[1260px] grid-cols-7 grid-rows-4 gap-6 px-12 py-12 lg:gap-7 lg:px-16 lg:py-14">
+            <div className="col-start-3 col-end-6 row-start-1 row-end-3 flex items-center justify-center" aria-label="Livkey">
+              <div className="translate-y-[-2px] text-[74px] font-extrabold leading-none tracking-[-0.075em] text-[#222] lg:text-[94px]">
+                Liv<span className="text-[#a5af29]">/key</span>
+              </div>
+            </div>
+
+            {indications.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={(event) => openDetails(item, event.currentTarget)}
+                className={`${item.position} ${groupClass[item.group]} group aspect-square min-w-0 p-3 text-left text-white transition duration-200 hover:z-10 hover:-translate-y-1 hover:shadow-[0_12px_22px_rgba(0,0,0,0.2)] focus-visible:z-10 focus-visible:outline-white focus-visible:outline-offset-4 lg:p-4`}
+                aria-label={`View details for ${item.name}`}
+              >
+                <span className="flex h-full flex-col">
+                  <span className="text-[9px] font-bold">{item.id}</span>
+                  <span className="mt-[-2px] block text-[52px] font-extrabold leading-none tracking-[-0.07em] lg:text-[64px]">
+                    {item.symbol}
+                  </span>
+                  <span className="mt-auto block text-[8px] font-bold leading-[1.13] lg:text-[9px]">
+                    {item.name}
+                  </span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {selected && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-white/72 p-5 backdrop-blur-[1px]"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setSelected(null);
+          }}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-title"
+            className={`${groupClass[selected.group]} relative max-h-[86vh] w-full max-w-[700px] overflow-y-auto p-8 text-white shadow-[0_24px_70px_rgba(0,0,0,0.26)] sm:p-12`}
+          >
+            <button
+              ref={closeButtonRef}
+              type="button"
+              onClick={() => setSelected(null)}
+              aria-label="Close details"
+              className="absolute right-5 top-5 rounded-full text-white transition hover:rotate-90 focus-visible:outline-white sm:right-7 sm:top-7"
+            >
+              <CloseIcon />
+            </button>
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] opacity-80">
+              Indication {selected.id}
+            </p>
+            <h2 id="modal-title" className="max-w-[85%] text-3xl font-extrabold leading-tight sm:text-4xl">
+              {selected.name}
+            </h2>
+            <div className="mt-7 h-px w-16 bg-white/60" />
+            <p className="mt-7 text-base font-medium leading-7 sm:text-lg sm:leading-8">{selected.summary}</p>
+            <p className="mt-7 text-sm leading-6 text-white/85">
+              This educational overview is not a substitute for medical advice. A healthcare professional can explain testing,
+              treatment options, and what they may mean for an individual patient.
+            </p>
+          </section>
+        </div>
+      )}
+    </main>
+  );
 }
