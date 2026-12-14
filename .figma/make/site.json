@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Explore drug indications in an interactive periodic table and open each entry to view detailed information.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
