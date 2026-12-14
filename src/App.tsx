@@ -276,15 +276,15 @@ export default function App() {
                 key={item.id}
                 type="button"
                 onClick={(event) => openDetails(item, event.currentTarget)}
-                className={`${item.position} ${groupClass[item.group]} group aspect-square min-w-0 p-[clamp(4px,1vw,17px)] text-left text-white transition duration-200 hover:z-10 hover:-translate-y-1 hover:shadow-[0_12px_22px_rgba(0,0,0,0.2)] focus-visible:z-10 focus-visible:outline-white focus-visible:outline-offset-4`}
+                className={`${item.position} ${groupClass[item.group]} indication-tile group aspect-square min-w-0 text-left text-white transition duration-200 hover:z-10 hover:-translate-y-1 hover:shadow-[0_12px_22px_rgba(0,0,0,0.2)] focus-visible:z-10 focus-visible:outline-white focus-visible:outline-offset-4`}
                 aria-label={`View details for ${item.name}`}
               >
                 <span className="flex h-full flex-col">
-                  <span className="text-[clamp(4px,0.55vw,10px)] font-bold">{item.id}</span>
-                  <span className="mt-[-2px] block text-[clamp(18px,4.2vw,70px)] font-extrabold leading-none tracking-[-0.07em]">
+                  <span className="tile-number font-bold">{item.id}</span>
+                  <span className="tile-symbol mt-[-2px] block font-extrabold leading-none tracking-[-0.07em]">
                     {item.symbol}
                   </span>
-                  <span className="mt-auto block text-[clamp(3.5px,0.58vw,10px)] font-bold leading-[1.13]">
+                  <span className="tile-label mt-auto block font-bold leading-[1.13]">
                     {item.name}
                   </span>
                 </span>

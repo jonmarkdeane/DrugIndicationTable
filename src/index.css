@@ -16,6 +16,23 @@
     cursor: pointer;
   }
 
+  .indication-tile {
+    container-type: inline-size;
+    padding: 9cqw;
+  }
+
+  .tile-number {
+    font-size: 6cqw;
+  }
+
+  .tile-symbol {
+    font-size: 47cqw;
+  }
+
+  .tile-label {
+    font-size: 6cqw;
+  }
+
   .modal-scroll {
     scrollbar-color: rgb(255 255 255 / 45%) transparent;
     scrollbar-width: thin;
