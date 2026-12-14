@@ -386,7 +386,7 @@ export default function App() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-title"
-            style={{ width: "min(94vw, 1020px, 94vh)" }}
+            style={{ width: "min(84.6vw, 918px, 84.6vh)" }}
             className={`${groupClass[selected.group]} relative aspect-square overflow-hidden text-white shadow-[0_24px_70px_rgba(0,0,0,0.26)]`}
           >
             <button
