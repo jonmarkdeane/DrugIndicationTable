@@ -306,6 +306,7 @@ function ChevronIcon({ direction }: { direction: "up" | "down" }) {
 
 export default function App() {
   const [selected, setSelected] = useState<Indication | null>(null);
+  const [hasModalOverflow, setHasModalOverflow] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
   const modalContentRef = useRef<HTMLDivElement>(null);
@@ -324,6 +325,31 @@ export default function App() {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
       lastTriggerRef.current?.focus();
+    };
+  }, [selected]);
+
+  useEffect(() => {
+    if (!selected) {
+      setHasModalOverflow(false);
+      return;
+    }
+
+    const content = modalContentRef.current;
+    if (!content) return;
+
+    const checkOverflow = () => {
+      setHasModalOverflow(content.scrollHeight > content.clientHeight + 1);
+    };
+    const frame = requestAnimationFrame(checkOverflow);
+    const observer = new ResizeObserver(checkOverflow);
+    observer.observe(content);
+    Array.from(content.children).forEach((child) => observer.observe(child));
+    window.addEventListener("resize", checkOverflow);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("resize", checkOverflow);
     };
   }, [selected]);
 
@@ -432,24 +458,26 @@ export default function App() {
                 />
               </figure>
             </div>
-            <div className="absolute bottom-5 right-5 flex flex-col gap-2 sm:bottom-7 sm:right-7">
-              <button
-                type="button"
-                aria-label="Scroll modal content up"
-                onClick={() => modalContentRef.current?.scrollBy({ top: -180, behavior: "smooth" })}
-                className="grid h-10 w-10 place-items-center rounded-full border border-white/45 bg-white/15 text-white shadow-sm backdrop-blur-sm transition hover:bg-white hover:text-[#333] focus-visible:outline-white"
-              >
-                <ChevronIcon direction="up" />
-              </button>
-              <button
-                type="button"
-                aria-label="Scroll modal content down"
-                onClick={() => modalContentRef.current?.scrollBy({ top: 180, behavior: "smooth" })}
-                className="grid h-10 w-10 place-items-center rounded-full border border-white/45 bg-white/15 text-white shadow-sm backdrop-blur-sm transition hover:bg-white hover:text-[#333] focus-visible:outline-white"
-              >
-                <ChevronIcon direction="down" />
-              </button>
-            </div>
+            {hasModalOverflow && (
+              <div className="absolute bottom-5 right-5 flex flex-col gap-2 sm:bottom-7 sm:right-7">
+                <button
+                  type="button"
+                  aria-label="Scroll modal content up"
+                  onClick={() => modalContentRef.current?.scrollBy({ top: -180, behavior: "smooth" })}
+                  className="grid h-10 w-10 place-items-center rounded-full border border-white/45 bg-white/15 text-white shadow-sm backdrop-blur-sm transition hover:bg-white hover:text-[#333] focus-visible:outline-white"
+                >
+                  <ChevronIcon direction="up" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Scroll modal content down"
+                  onClick={() => modalContentRef.current?.scrollBy({ top: 180, behavior: "smooth" })}
+                  className="grid h-10 w-10 place-items-center rounded-full border border-white/45 bg-white/15 text-white shadow-sm backdrop-blur-sm transition hover:bg-white hover:text-[#333] focus-visible:outline-white"
+                >
+                  <ChevronIcon direction="down" />
+                </button>
+              </div>
+            )}
           </section>
         </div>
       )}
